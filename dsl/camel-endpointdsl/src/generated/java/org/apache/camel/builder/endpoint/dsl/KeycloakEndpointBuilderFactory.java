@@ -272,8 +272,8 @@ public interface KeycloakEndpointBuilderFactory {
         /**
          * Deprecated: not used; introspectToken does not cache its results.
          * Caching of introspection results is set on KeycloakSecurityPolicy.
-         * Deprecation note: Not used; the token introspector is recreated per
-         * exchange.
+         * Deprecation note: Not used: introspectToken does not cache. Configure
+         * caching on KeycloakSecurityPolicy.
          * 
          * The option is a: <code>boolean</code> type.
          * 
@@ -291,8 +291,8 @@ public interface KeycloakEndpointBuilderFactory {
         /**
          * Deprecated: not used; introspectToken does not cache its results.
          * Caching of introspection results is set on KeycloakSecurityPolicy.
-         * Deprecation note: Not used; the token introspector is recreated per
-         * exchange.
+         * Deprecation note: Not used: introspectToken does not cache. Configure
+         * caching on KeycloakSecurityPolicy.
          * 
          * The option will be converted to a <code>boolean</code> type.
          * 
@@ -310,8 +310,8 @@ public interface KeycloakEndpointBuilderFactory {
         /**
          * Deprecated: not used; introspectToken does not cache its results. The
          * TTL in seconds for the introspection cache is set on
-         * KeycloakSecurityPolicy. Deprecation note: Not used; the token
-         * introspector is recreated per exchange.
+         * KeycloakSecurityPolicy. Deprecation note: Not used: introspectToken
+         * does not cache. Configure caching on KeycloakSecurityPolicy.
          * 
          * The option is a: <code>long</code> type.
          * 
@@ -329,8 +329,8 @@ public interface KeycloakEndpointBuilderFactory {
         /**
          * Deprecated: not used; introspectToken does not cache its results. The
          * TTL in seconds for the introspection cache is set on
-         * KeycloakSecurityPolicy. Deprecation note: Not used; the token
-         * introspector is recreated per exchange.
+         * KeycloakSecurityPolicy. Deprecation note: Not used: introspectToken
+         * does not cache. Configure caching on KeycloakSecurityPolicy.
          * 
          * The option will be converted to a <code>long</code> type.
          * 
@@ -1626,8 +1626,8 @@ public interface KeycloakEndpointBuilderFactory {
         /**
          * Deprecated: not used; introspectToken does not cache its results.
          * Caching of introspection results is set on KeycloakSecurityPolicy.
-         * Deprecation note: Not used; the token introspector is recreated per
-         * exchange.
+         * Deprecation note: Not used: introspectToken does not cache. Configure
+         * caching on KeycloakSecurityPolicy.
          * 
          * The option is a: <code>boolean</code> type.
          * 
@@ -1645,8 +1645,8 @@ public interface KeycloakEndpointBuilderFactory {
         /**
          * Deprecated: not used; introspectToken does not cache its results.
          * Caching of introspection results is set on KeycloakSecurityPolicy.
-         * Deprecation note: Not used; the token introspector is recreated per
-         * exchange.
+         * Deprecation note: Not used: introspectToken does not cache. Configure
+         * caching on KeycloakSecurityPolicy.
          * 
          * The option will be converted to a <code>boolean</code> type.
          * 
@@ -1664,8 +1664,8 @@ public interface KeycloakEndpointBuilderFactory {
         /**
          * Deprecated: not used; introspectToken does not cache its results. The
          * TTL in seconds for the introspection cache is set on
-         * KeycloakSecurityPolicy. Deprecation note: Not used; the token
-         * introspector is recreated per exchange.
+         * KeycloakSecurityPolicy. Deprecation note: Not used: introspectToken
+         * does not cache. Configure caching on KeycloakSecurityPolicy.
          * 
          * The option is a: <code>long</code> type.
          * 
@@ -1683,8 +1683,8 @@ public interface KeycloakEndpointBuilderFactory {
         /**
          * Deprecated: not used; introspectToken does not cache its results. The
          * TTL in seconds for the introspection cache is set on
-         * KeycloakSecurityPolicy. Deprecation note: Not used; the token
-         * introspector is recreated per exchange.
+         * KeycloakSecurityPolicy. Deprecation note: Not used: introspectToken
+         * does not cache. Configure caching on KeycloakSecurityPolicy.
          * 
          * The option will be converted to a <code>long</code> type.
          * 
@@ -2360,8 +2360,8 @@ public interface KeycloakEndpointBuilderFactory {
         /**
          * Deprecated: not used; introspectToken does not cache its results.
          * Caching of introspection results is set on KeycloakSecurityPolicy.
-         * Deprecation note: Not used; the token introspector is recreated per
-         * exchange.
+         * Deprecation note: Not used: introspectToken does not cache. Configure
+         * caching on KeycloakSecurityPolicy.
          * 
          * The option is a: <code>boolean</code> type.
          * 
@@ -2379,8 +2379,8 @@ public interface KeycloakEndpointBuilderFactory {
         /**
          * Deprecated: not used; introspectToken does not cache its results.
          * Caching of introspection results is set on KeycloakSecurityPolicy.
-         * Deprecation note: Not used; the token introspector is recreated per
-         * exchange.
+         * Deprecation note: Not used: introspectToken does not cache. Configure
+         * caching on KeycloakSecurityPolicy.
          * 
          * The option will be converted to a <code>boolean</code> type.
          * 
@@ -2398,8 +2398,8 @@ public interface KeycloakEndpointBuilderFactory {
         /**
          * Deprecated: not used; introspectToken does not cache its results. The
          * TTL in seconds for the introspection cache is set on
-         * KeycloakSecurityPolicy. Deprecation note: Not used; the token
-         * introspector is recreated per exchange.
+         * KeycloakSecurityPolicy. Deprecation note: Not used: introspectToken
+         * does not cache. Configure caching on KeycloakSecurityPolicy.
          * 
          * The option is a: <code>long</code> type.
          * 
@@ -2417,8 +2417,8 @@ public interface KeycloakEndpointBuilderFactory {
         /**
          * Deprecated: not used; introspectToken does not cache its results. The
          * TTL in seconds for the introspection cache is set on
-         * KeycloakSecurityPolicy. Deprecation note: Not used; the token
-         * introspector is recreated per exchange.
+         * KeycloakSecurityPolicy. Deprecation note: Not used: introspectToken
+         * does not cache. Configure caching on KeycloakSecurityPolicy.
          * 
          * The option will be converted to a <code>long</code> type.
          * 
