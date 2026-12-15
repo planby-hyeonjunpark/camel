@@ -292,7 +292,10 @@ public interface KeycloakComponentBuilderFactory {
     
         
         /**
-         * Deprecated: not used; introspectToken does not cache its results. Caching of introspection results is set on KeycloakSecurityPolicy.
+         * Deprecated: not used; introspectToken does not cache its results.
+         * Caching of introspection results is set on KeycloakSecurityPolicy.
+         * Deprecation note: Not used; the token introspector is recreated per
+         * exchange.
          * 
          * The option is a: &lt;code&gt;boolean&lt;/code&gt; type.
          * 
@@ -310,7 +313,10 @@ public interface KeycloakComponentBuilderFactory {
     
         
         /**
-         * Deprecated: not used; introspectToken does not cache its results. The TTL in seconds for the introspection cache is set on KeycloakSecurityPolicy.
+         * Deprecated: not used; introspectToken does not cache its results. The
+         * TTL in seconds for the introspection cache is set on
+         * KeycloakSecurityPolicy. Deprecation note: Not used; the token
+         * introspector is recreated per exchange.
          * 
          * The option is a: &lt;code&gt;long&lt;/code&gt; type.
          * 
@@ -556,9 +562,11 @@ public interface KeycloakComponentBuilderFactory {
     
         
         /**
-         * Deprecated: not used by this endpoint. No operation of the endpoint validates tokens,
-         * and introspectToken always calls the token introspection endpoint of Keycloak.
-         * Token introspection for routes is set on KeycloakSecurityPolicy.
+         * Deprecated: not used by this endpoint. No operation of the endpoint
+         * validates tokens, and introspectToken always calls the token
+         * introspection endpoint of Keycloak. Token introspection for routes is
+         * set on KeycloakSecurityPolicy. Deprecation note: Not used by this
+         * endpoint; use KeycloakSecurityPolicy instead.
          * 
          * The option is a: &lt;code&gt;boolean&lt;/code&gt; type.
          * 

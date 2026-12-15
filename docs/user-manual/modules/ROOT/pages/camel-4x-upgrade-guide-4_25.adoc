@@ -2330,13 +2330,13 @@ generated id, and still applied to routes with `+routeConfigurationId="*"+` or a
 `getRouteConfigurationDefinition` of an id that does not exist returns `null`, and `getRouteConfigurationDefinition(null)`
 returns the first global route configuration.
 
-=== camel-keycloak
+=== camel-keycloak - executeActionsEmail, bulk operations, introspection
 
 * `executeActionsEmail` now requires the `CamelKeycloakClientId` header when a redirect URI is provided
-  (matching the Keycloak API signature). Previously the redirect URI was passed as the `clientId` argument,
-  and the lifespan (when set together with a redirect URI) as `redirectUri`; a lifespan set on its own was
-  already forwarded correctly. Now all four parameter combinations are correct, and passing a redirect URI
-  without a client ID throws an `IllegalArgumentException`.
+  (matching the Keycloak API signature). Previously a redirect URI or a lifespan given on its own was
+  ignored, and when both were given the redirect URI was sent as the client id and the lifespan as the
+  redirect URI. Now all combinations are passed to Keycloak correctly, and a redirect URI without
+  `CamelKeycloakClientId` fails with an `IllegalArgumentException`.
 * `bulkDeleteUsers` and `bulkAssignRoleToUsers` now produce a result entry with `"status": "not_found"` for every
   unmatched username, increment the `notFound` summary field, and count each in `total`. Previously an unmatched
   username was silently skipped: no result entry was produced and it was not counted in `total`.

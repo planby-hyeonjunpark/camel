@@ -2463,7 +2463,6 @@ public class KeycloakProducer extends DefaultProducer {
         }
 
         List<String> userIds = exchange.getIn().getHeader(KeycloakConstants.USER_IDS, List.class);
-        boolean usernamesProvided = false;
         Map<String, String> idToUsername = new LinkedHashMap<>();
         List<String> notFoundUsernames = new ArrayList<>();
 
@@ -2480,7 +2479,6 @@ public class KeycloakProducer extends DefaultProducer {
                 }
             } else {
                 // Convert usernames to user IDs
-                usernamesProvided = true;
                 userIds = new ArrayList<>();
                 for (String username : usernames) {
                     List<UserRepresentation> foundUsers
@@ -2511,7 +2509,7 @@ public class KeycloakProducer extends DefaultProducer {
         for (String userId : userIds) {
             Map<String, Object> result = new HashMap<>();
             result.put("userId", userId);
-            if (usernamesProvided && idToUsername.containsKey(userId)) {
+            if (idToUsername.containsKey(userId)) {
                 result.put("username", idToUsername.get(userId));
             }
             try {
@@ -2634,7 +2632,6 @@ public class KeycloakProducer extends DefaultProducer {
         }
 
         List<String> userIds = exchange.getIn().getHeader(KeycloakConstants.USER_IDS, List.class);
-        boolean usernamesProvided = false;
         Map<String, String> idToUsername = new LinkedHashMap<>();
         List<String> notFoundUsernames = new ArrayList<>();
 
@@ -2651,7 +2648,6 @@ public class KeycloakProducer extends DefaultProducer {
                 }
             } else {
                 // Convert usernames to user IDs
-                usernamesProvided = true;
                 userIds = new ArrayList<>();
                 for (String username : usernames) {
                     List<UserRepresentation> foundUsers
@@ -2682,7 +2678,7 @@ public class KeycloakProducer extends DefaultProducer {
         for (String userId : userIds) {
             Map<String, Object> result = new HashMap<>();
             result.put("userId", userId);
-            if (usernamesProvided && idToUsername.containsKey(userId)) {
+            if (idToUsername.containsKey(userId)) {
                 result.put("username", idToUsername.get(userId));
             }
             try {
