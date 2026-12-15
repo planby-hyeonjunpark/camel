@@ -168,14 +168,14 @@ public class KeycloakConfiguration implements Cloneable {
     @UriParam(description = "Deprecated: not used; introspectToken does not cache its results."
                             + " Caching of introspection results is set on KeycloakSecurityPolicy.",
               defaultValue = "true")
-    @Metadata(deprecationNote = "Not used; the token introspector is recreated per exchange.")
+    @Metadata(deprecationNote = "Not used: introspectToken does not cache. Configure caching on KeycloakSecurityPolicy.")
     @Deprecated(since = "4.25")
     private boolean introspectionCacheEnabled = true;
 
     @UriParam(description = "Deprecated: not used; introspectToken does not cache its results."
                             + " The TTL in seconds for the introspection cache is set on KeycloakSecurityPolicy.",
               defaultValue = "60")
-    @Metadata(deprecationNote = "Not used; the token introspector is recreated per exchange.")
+    @Metadata(deprecationNote = "Not used: introspectToken does not cache. Configure caching on KeycloakSecurityPolicy.")
     @Deprecated(since = "4.25")
     private long introspectionCacheTtl = 60;
 
