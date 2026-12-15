@@ -1803,22 +1803,17 @@ returns the first global route configuration.
 
 === camel-keycloak
 
-==== executeActionsEmail requires clientId with a redirect URI
-
-The `executeActionsEmail` operation now requires the `CamelKeycloakClientId` header when a redirect URI is provided,
-matching the Keycloak API signature `executeActionsEmail(clientId, redirectUri, lifespan, actions)`.
-
-==== Bulk operations count unmatched usernames in total
-
-`bulkDeleteUsers` and `bulkAssignRoleToUsers` now correctly track all unmatched usernames in the `not_found` count
-and the `total`, instead of only the last one. With two or more unknown usernames, `not_found` and `total` were
-previously too low.
-
-==== Introspection cache options deprecated
-
-The `introspectionCacheEnabled` and `introspectionCacheTtl` endpoint options are deprecated and have no effect.
-The token introspector was always recreated per exchange, so the cache was never active.
-Remove these options from your endpoint URIs; the caching behaviour is unchanged.
+* `executeActionsEmail` now requires the `CamelKeycloakClientId` header when a redirect URI is provided
+  (matching the Keycloak API signature). Previously the redirect URI was passed as the `clientId` argument,
+  and the lifespan (when set together with a redirect URI) as `redirectUri`; a lifespan set on its own was
+  already forwarded correctly. Now all four parameter combinations are correct, and passing a redirect URI
+  without a client ID throws an `IllegalArgumentException`.
+* `bulkDeleteUsers` and `bulkAssignRoleToUsers` now produce a result entry with `"status": "not_found"` for every
+  unmatched username, increment the `notFound` summary field, and count each in `total`. Previously an unmatched
+  username was silently skipped: no result entry was produced and it was not counted in `total`.
+* The `introspectionCacheEnabled`, `introspectionCacheTtl`, and `useTokenIntrospection` endpoint options
+  had no effect in 4.24 either — the introspection cache was always disabled in the production code path
+  (`false, 0`). They are now formally deprecated; remove them from your endpoint URIs.
 
 === camel-mongodb - consumer validation, writeConcern, findDistinct and the change stream token
 

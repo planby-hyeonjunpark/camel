@@ -703,7 +703,7 @@ All bulk operations return a consistent response format:
   "total": 10,
   "success": 8,
   "failed": 1,
-  "not_found": 1,
+  "notFound": 1,
   "results": [
     {
       "username": "unknown.user",
@@ -731,6 +731,7 @@ All bulk operations return a consistent response format:
 2. **Monitor Results**: Check the results map to identify and handle failures appropriately
 3. **Batch Size**: For very large datasets, consider splitting into smaller batches (e.g., 100-500 users per batch)
 4. **Transactions**: Note that Keycloak operations are not transactional - some items may succeed while others fail
+5. **Not-found behaviour**: When `continueOnError=false`, unmatched usernames do not stop the batch — they are always recorded as `notFound`. Role lookups (`bulkAssignRolesToUser`) follow the standard `continueOnError` behaviour: a missing role stops the batch.
 
 == Complete Producer Example
 

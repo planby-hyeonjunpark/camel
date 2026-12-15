@@ -23,6 +23,7 @@ import java.util.Map;
 import jakarta.ws.rs.core.Response;
 
 import org.apache.camel.BindToRegistry;
+import org.apache.camel.CamelExecutionException;
 import org.apache.camel.builder.RouteBuilder;
 import org.apache.camel.component.mock.MockEndpoint;
 import org.apache.camel.test.junit6.CamelTestSupport;
@@ -42,7 +43,9 @@ import org.keycloak.representations.idm.UserRepresentation;
 import org.mockito.ArgumentCaptor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
@@ -195,7 +198,7 @@ public class KeycloakBugFixesTest extends CamelTestSupport {
         assertEquals(2, body.get("total")); // Both users are counted
         assertEquals(1, body.get("success")); // Only one was successfully deleted
         assertEquals(0, body.get("failed")); // None failed during deletion
-        assertEquals(1, body.get("not_found")); // One was not found
+        assertEquals(1, body.get("notFound")); // One was not found
 
         List<Map<String, Object>> results = (List<Map<String, Object>>) body.get("results");
         assertEquals(2, results.size());
@@ -247,7 +250,7 @@ public class KeycloakBugFixesTest extends CamelTestSupport {
         assertEquals(2, body.get("total")); // Both users are counted
         assertEquals(1, body.get("success")); // Only one was successfully assigned
         assertEquals(0, body.get("failed")); // None failed during assignment
-        assertEquals(1, body.get("not_found")); // One was not found
+        assertEquals(1, body.get("notFound")); // One was not found
         assertEquals("test-role", body.get("roleName"));
 
         List<Map<String, Object>> results = (List<Map<String, Object>>) body.get("results");
@@ -298,7 +301,7 @@ public class KeycloakBugFixesTest extends CamelTestSupport {
         assertEquals(3, body.get("total")); // All three users are counted
         assertEquals(1, body.get("success")); // Only one was successfully deleted
         assertEquals(0, body.get("failed"));
-        assertEquals(2, body.get("not_found")); // Both unknown usernames tracked
+        assertEquals(2, body.get("notFound")); // Both unknown usernames tracked
 
         List<Map<String, Object>> results = (List<Map<String, Object>>) body.get("results");
         assertEquals(3, results.size());
@@ -349,7 +352,7 @@ public class KeycloakBugFixesTest extends CamelTestSupport {
         assertEquals(3, body.get("total")); // All three users are counted
         assertEquals(1, body.get("success")); // Only one was successfully assigned
         assertEquals(0, body.get("failed"));
-        assertEquals(2, body.get("not_found")); // Both unknown usernames tracked
+        assertEquals(2, body.get("notFound")); // Both unknown usernames tracked
         assertEquals("test-role", body.get("roleName"));
 
         List<Map<String, Object>> results = (List<Map<String, Object>>) body.get("results");
@@ -367,5 +370,50 @@ public class KeycloakBugFixesTest extends CamelTestSupport {
 
         // Verify role was assigned
         verify(roleScopeResource).add(anyList());
+    }
+
+    @Test
+    void testExecuteActionsEmailFailsWithRedirectUriButNoClientId() {
+        // Test that executeActionsEmail throws when redirect URI is set but client ID is missing
+        CamelExecutionException ex = assertThrows(CamelExecutionException.class,
+                () -> template.sendBodyAndHeaders(
+                        "direct:executeActionsEmailWithClientIdAndRedirectUri", null, Map.of(
+                                KeycloakConstants.REALM_NAME, "test-realm",
+                                KeycloakConstants.USER_ID, "user123",
+                                KeycloakConstants.REDIRECT_URI, "https://example.com/callback",
+                                KeycloakConstants.ACTIONS, Arrays.asList("UPDATE_PASSWORD"))));
+        assertInstanceOf(IllegalArgumentException.class, ex.getCause());
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void testExecuteActionsEmailWithClientIdAndRedirectUriNoLifespan() throws Exception {
+        // Test that executeActionsEmail with clientId+redirectUri but no lifespan calls the 3-arg overload
+        MockEndpoint mock = getMockEndpoint("mock:result");
+        mock.expectedMessageCount(1);
+
+        when(usersResource.get("user123")).thenReturn(userResource);
+
+        template.sendBodyAndHeaders("direct:executeActionsEmailWithClientIdAndRedirectUri", null, Map.of(
+                KeycloakConstants.REALM_NAME, "test-realm",
+                KeycloakConstants.USER_ID, "user123",
+                KeycloakConstants.CLIENT_ID, "my-client",
+                KeycloakConstants.REDIRECT_URI, "https://example.com/callback",
+                KeycloakConstants.ACTIONS, Arrays.asList("UPDATE_PASSWORD", "VERIFY_EMAIL")));
+
+        mock.assertIsSatisfied();
+
+        ArgumentCaptor<String> clientIdCaptor = ArgumentCaptor.forClass(String.class);
+        ArgumentCaptor<String> redirectUriCaptor = ArgumentCaptor.forClass(String.class);
+        ArgumentCaptor<List<String>> actionsCaptor = ArgumentCaptor.forClass(List.class);
+
+        verify(userResource).executeActionsEmail(
+                clientIdCaptor.capture(),
+                redirectUriCaptor.capture(),
+                actionsCaptor.capture());
+
+        assertEquals("my-client", clientIdCaptor.getValue());
+        assertEquals("https://example.com/callback", redirectUriCaptor.getValue());
+        assertEquals(Arrays.asList("UPDATE_PASSWORD", "VERIFY_EMAIL"), actionsCaptor.getValue());
     }
 }

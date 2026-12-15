@@ -1461,8 +1461,8 @@ public class KeycloakProducer extends DefaultProducer {
                 realmName,
                 getConfiguration().getClientId(),
                 getConfiguration().getClientSecret(),
-                getConfiguration().isIntrospectionCacheEnabled(),
-                getConfiguration().getIntrospectionCacheTtl());
+                false,
+                0);
 
         try {
             KeycloakTokenIntrospector.IntrospectionResult result = introspector.introspect(token);
@@ -2504,19 +2504,9 @@ public class KeycloakProducer extends DefaultProducer {
         List<Map<String, Object>> results = new ArrayList<>();
         int successCount = 0;
         int failureCount = 0;
-        int notFoundCount = 0;
 
         // Process not-found usernames first
-        if (usernamesProvided) {
-            for (String username : notFoundUsernames) {
-                Map<String, Object> result = new HashMap<>();
-                result.put("username", username);
-                result.put("status", "not_found");
-                result.put("error", "User not found: " + username);
-                results.add(result);
-                notFoundCount++;
-            }
-        }
+        int notFoundCount = processNotFoundUsernames(notFoundUsernames, results);
 
         for (String userId : userIds) {
             Map<String, Object> result = new HashMap<>();
@@ -2548,7 +2538,7 @@ public class KeycloakProducer extends DefaultProducer {
         summary.put("total", totalRequested);
         summary.put("success", successCount);
         summary.put("failed", failureCount);
-        summary.put("not_found", notFoundCount);
+        summary.put("notFound", notFoundCount);
         summary.put("results", results);
 
         Message message = getMessageForResponse(exchange);
@@ -2685,19 +2675,9 @@ public class KeycloakProducer extends DefaultProducer {
         List<Map<String, Object>> results = new ArrayList<>();
         int successCount = 0;
         int failureCount = 0;
-        int notFoundCount = 0;
 
         // Process not-found usernames first
-        if (usernamesProvided) {
-            for (String username : notFoundUsernames) {
-                Map<String, Object> result = new HashMap<>();
-                result.put("username", username);
-                result.put("status", "not_found");
-                result.put("error", "User not found: " + username);
-                results.add(result);
-                notFoundCount++;
-            }
-        }
+        int notFoundCount = processNotFoundUsernames(notFoundUsernames, results);
 
         for (String userId : userIds) {
             Map<String, Object> result = new HashMap<>();
@@ -2725,12 +2705,26 @@ public class KeycloakProducer extends DefaultProducer {
         summary.put("total", totalRequested);
         summary.put("success", successCount);
         summary.put("failed", failureCount);
-        summary.put("not_found", notFoundCount);
+        summary.put("notFound", notFoundCount);
         summary.put("roleName", roleName);
         summary.put("results", results);
 
         Message message = getMessageForResponse(exchange);
         message.setBody(summary);
+    }
+
+    private int processNotFoundUsernames(
+            List<String> notFoundUsernames, List<Map<String, Object>> results) {
+        int count = 0;
+        for (String username : notFoundUsernames) {
+            Map<String, Object> result = new HashMap<>();
+            result.put("username", username);
+            result.put("status", "not_found");
+            result.put("error", "User not found: " + username);
+            results.add(result);
+            count++;
+        }
+        return count;
     }
 
     private void bulkUpdateUsers(Keycloak keycloakClient, Exchange exchange) throws InvalidPayloadException {

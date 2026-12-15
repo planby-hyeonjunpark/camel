@@ -703,7 +703,7 @@ All bulk operations return a consistent response format:
   "total": 10,
   "success": 8,
   "failed": 1,
-  "not_found": 1,
+  "notFound": 1,
   "results": [
     {
       "username": "unknown.user",

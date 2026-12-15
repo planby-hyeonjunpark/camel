@@ -157,19 +157,26 @@ public class KeycloakConfiguration implements Cloneable {
     private String resourcePath;
 
     // Token introspection configuration options
-    @UriParam(description = "Not used by this endpoint: no operation of the endpoint validates tokens. Token introspection for"
-                            + " routes is set on KeycloakSecurityPolicy.",
+    @UriParam(description = "Deprecated: not used by this endpoint. No operation of the endpoint validates tokens,"
+                            + " and introspectToken always calls the token introspection endpoint of Keycloak."
+                            + " Token introspection for routes is set on KeycloakSecurityPolicy.",
               defaultValue = "false")
+    @Metadata(deprecationNote = "Not used by this endpoint; use KeycloakSecurityPolicy instead.")
+    @Deprecated(since = "4.25")
     private boolean useTokenIntrospection = false;
 
-    @UriParam(description = "Deprecated. Not used. The introspector is recreated per exchange.",
+    @UriParam(description = "Deprecated: not used; introspectToken does not cache its results."
+                            + " Caching of introspection results is set on KeycloakSecurityPolicy.",
               defaultValue = "true")
-    @Deprecated
+    @Metadata(deprecationNote = "Not used; the token introspector is recreated per exchange.")
+    @Deprecated(since = "4.25")
     private boolean introspectionCacheEnabled = true;
 
-    @UriParam(description = "Deprecated. Not used. The introspector is recreated per exchange.",
+    @UriParam(description = "Deprecated: not used; introspectToken does not cache its results."
+                            + " The TTL in seconds for the introspection cache is set on KeycloakSecurityPolicy.",
               defaultValue = "60")
-    @Deprecated
+    @Metadata(deprecationNote = "Not used; the token introspector is recreated per exchange.")
+    @Deprecated(since = "4.25")
     private long introspectionCacheTtl = 60;
 
     public String getLabel() {
@@ -413,30 +420,32 @@ public class KeycloakConfiguration implements Cloneable {
         this.resourcePath = resourcePath;
     }
 
+    @Deprecated(since = "4.25")
     public boolean isUseTokenIntrospection() {
         return useTokenIntrospection;
     }
 
+    @Deprecated(since = "4.25")
     public void setUseTokenIntrospection(boolean useTokenIntrospection) {
         this.useTokenIntrospection = useTokenIntrospection;
     }
 
-    @Deprecated
+    @Deprecated(since = "4.25")
     public boolean isIntrospectionCacheEnabled() {
         return introspectionCacheEnabled;
     }
 
-    @Deprecated
+    @Deprecated(since = "4.25")
     public void setIntrospectionCacheEnabled(boolean introspectionCacheEnabled) {
         this.introspectionCacheEnabled = introspectionCacheEnabled;
     }
 
-    @Deprecated
+    @Deprecated(since = "4.25")
     public long getIntrospectionCacheTtl() {
         return introspectionCacheTtl;
     }
 
-    @Deprecated
+    @Deprecated(since = "4.25")
     public void setIntrospectionCacheTtl(long introspectionCacheTtl) {
         this.introspectionCacheTtl = introspectionCacheTtl;
     }
